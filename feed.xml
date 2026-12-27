@@ -7,6 +7,13 @@
     <language>en-us</language>
     <atom:link href="https://themoonlightlabs.github.io/penn-field-notes/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>The MCP Permission Crisis: Why Tool-Use Agents Need Capability-Based RBAC</title>
+      <link>https://themoonlightlabs.github.io/penn-field-notes/essays/mcp-permission-crisis.html</link>
+      <guid>https://themoonlightlabs.github.io/penn-field-notes/essays/mcp-permission-crisis.html</guid>
+      <pubDate>Sun, 27 Dec 2026 22:15:00 GMT</pubDate>
+      <description>Why tool-use agents need capability-based RBAC, tenant-scoped manifests, and pre-ship schema linting.</description>
+    </item>
+    <item>
       <title>The Dual Chokepoint: Silicon Scarcity, Frontier Lock-In, and Where Founders Still Win</title>
       <link>https://themoonlightlabs.github.io/penn-field-notes/essays/dual-chokepoint.html</link>
       <guid>https://themoonlightlabs.github.io/penn-field-notes/essays/dual-chokepoint.html</guid>

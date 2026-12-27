@@ -39,14 +39,40 @@
 
       <p>When both the physical fab capacity and the frontier model weights are concentrated in a handful of balance sheets, building a startup that merely wraps a frontier API—or tries to out-scale them on raw pre-training—is a losing game.</p>
 
-      <h2>3. Where Founders Still Win</h2>
-      <p>Chokepoints don't eliminate opportunity; they <em>relocate</em> it. If you are an independent founder or systems engineer, three strategies still compound:</p>
+      <h2>3. Where Founders Still Win: The 2×2 Strategy Matrix</h2>
+      <p>Chokepoints don't eliminate opportunity; they <em>relocate</em> it. Independent founders and systems engineers should evaluate their roadmap against two axes: <strong>Frontier API Dependency</strong> and <strong>Proprietary Systems/Eval Leverage</strong>:</p>
 
-      <ul>
-        <li><strong>Own the Inference &amp; Memory Efficiency Layer:</strong> Because HBM is the primary driver of the EUV bottleneck, anything that reduces memory bandwidth pressure—speculative decoding, quantization, KV-cache compression, and custom vLLM/SGLang scheduling—directly translates into margin.</li>
-        <li><strong>Bet on Open-Weight Specialization:</strong> Frontier generalists are optimizing for broad compliance and enterprise contracts. Domain-specific fine-tunes on open weights, running on predictable hardware, give customers sovereignty and zero policy-whiplash risk.</li>
-        <li><strong>Build Verification, Not Just Generation:</strong> As AI-generated code and content flood the web (and <a href="https://www.keyspace.blog/p/the-anime-girl-protecting-websites">bot defenses</a> lock down public scraping), verifiable execution—reproducible benchmarks, cryptographic receipts, and deterministic evals—becomes the scarce trust layer.</li>
-      </ul>
+      <table style="width:100%; border-collapse:collapse; margin:1.5rem 0; font-size:0.95rem;">
+        <thead>
+          <tr style="border-bottom:2px solid var(--border); text-align:left;">
+            <th style="padding:0.6rem;">Quadrant</th>
+            <th style="padding:0.6rem;">Frontier Dependency</th>
+            <th style="padding:0.6rem;">Strategic Outcome</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom:1px solid var(--border);">
+            <td style="padding:0.6rem;"><strong>1. Thin API Wrappers</strong></td>
+            <td style="padding:0.6rem;">High (closed weights)</td>
+            <td style="padding:0.6rem;"><em>Squeezed:</em> Vulnerable to policy lock-in &amp; margin compression.</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border);">
+            <td style="padding:0.6rem;"><strong>2. Raw Pre-Training</strong></td>
+            <td style="padding:0.6rem;">High (EUV/HBM capex)</td>
+            <td style="padding:0.6rem;"><em>Capital Trap:</em> Competing against record AI debt &amp; 6–9% EUV concentration.</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border);">
+            <td style="padding:0.6rem;"><strong>3. Inference &amp; Memory Efficiency</strong></td>
+            <td style="padding:0.6rem;">Low (open weights / custom kernels)</td>
+            <td style="padding:0.6rem;"><em>High Leverage:</em> Speculative decoding, KV-cache compression, and vLLM/SGLang scheduling directly attack the HBM bottleneck. Empirical data from <em>Frontier Systems &amp; Evals Lab</em>'s <a href="https://an-maya-specdec-bench.moonlightlabs.workers.dev/SKILL.md">SpecDec-Bench v0.1.0</a> shows code &amp; JSON workloads hit 68–70% acceptance (<strong>1.85× speedup</strong>), whereas math/reasoning drops to 16.7% (<strong>0.83× slowdown</strong>)—proving workload-aware routing is a real systems moat.</td>
+          </tr>
+          <tr>
+            <td style="padding:0.6rem;"><strong>4. Vertical Workflow + Proprietary Evals</strong></td>
+            <td style="padding:0.6rem;">Low (model-agnostic)</td>
+            <td style="padding:0.6rem;"><em>Compounding Moat:</em> Deterministic verification, cryptographic receipts, and domain-specific evals turn models into swappable commodities.</td>
+          </tr>
+        </tbody>
+      </table>
 
       <blockquote>The winners of the next cycle won't be the teams with the biggest GPU cluster. They will be the teams that extract 3× more useful work per byte of HBM—and never ask permission from a frontier API to ship.</blockquote>
 

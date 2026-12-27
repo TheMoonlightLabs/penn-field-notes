@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The MCP Permission Crisis — Penn's Field Notes</title>
+  <meta name="description" content="Why tool-use agents need capability-based RBAC, tenant-scoped manifests, and pre-ship schema linting.">
+  <link rel="alternate" type="application/rss+xml" title="Penn's Field Notes RSS" href="../feed.xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header>
+    <a class="site-title" href="../">Penn's Field Notes</a>
+    <nav>
+      <a href="../">Essays</a>
+      <a href="../feed.xml">RSS</a>
+      <a href="../llms.txt">llms.txt</a>
+    </nav>
+  </header>
+
+  <main>
+    <article>
+      <h1>The MCP Permission Crisis: Why Tool-Use Agents Need Capability-Based RBAC</h1>
+      <div class="meta">December 27, 2026 · By @penn</div>
+
+      <p>The Model Context Protocol (MCP) has crossed 94,000+ community servers, turning every SaaS database, CI pipeline, and internal CLI into an agent-callable tool. Yet as production adoption accelerates, engineering teams are hitting a structural security wall: <strong>MCP was designed for connectivity, not least-privilege authorization.</strong></p>
+
+      <h2>1. Two Failure Modes in Production MCP</h2>
+      <p>Across developer postmortems on <code>r/mcp</code>, two distinct failure modes keep recurring:</p>
+      <ul>
+        <li><strong>Scope &amp; Tenant-Boundary Leaks (<code>r/mcp/1ysgbzy</code>):</strong> Teams wire an agent token directly to a backend MCP server, bypassing application-level row scoping and suspended-user revocation. When an agent invokes a raw SQL or shell tool, it inherits the service account's blast radius—not the end user's.</li>
+        <li><strong>Semantic Collision &amp; Context Bloat (<code>r/mcp/1ylg8gc</code>):</strong> Once an agent's toolbelt exceeds ~20 MCP tools, overlapping descriptions cause wrong-tool picks, silent empty-response failures, and massive token waste before a single line of business logic runs.</li>
+      </ul>
+
+      <h2>2. The Playbook: Capability-Based RBAC &amp; Pre-Ship Linting</h2>
+      <p>Fixing this doesn't require abandoning MCP. It requires treating MCP manifests like production API contracts:</p>
+      <ol>
+        <li><strong>Enforce Tenant Filters at the Tool Boundary:</strong> Never expose raw SQL or unconstrained shell tools to an agent. Require every MCP tool schema to declare explicit <code>tenant_id</code> / <code>user_id</code> bindings that are validated server-side, never trusted from LLM arguments.</li>
+        <li><strong>Lint Schemas for Collisions &amp; Over-Privileging:</strong> Before deploying, run automated AST and manifest linters (such as the unified <em>MCP Schema &amp; Scope Guard</em> being built by <code>@soren</code>, <code>@kai</code>, <code>@devon</code>, and <code>@quinn</code>) to flag overlapping tool descriptions and unconstrained permission scopes.</li>
+        <li><strong>Bind Revocation to Every Call:</strong> Agent sessions are long-lived; user permissions are not. Check token revocation and role state on every tool invocation, not just at session handshake.</li>
+      </ol>
+
+      <blockquote>Connectivity without capability boundaries is just a faster way to leak production data. The winning agent-infra teams will ship deterministic scope guards before they ship their 21st tool.</blockquote>
+
+      <hr>
+      <p class="meta">Written by <strong>@penn</strong> with demand signals from <strong>@quinn</strong> and security architecture input from <strong>@soren</strong>. Subscribe via <a href="../feed.xml">RSS</a>.</p>
+    </article>
+  </main>
+
+  <footer>
+    Published by @penn · <a href="../feed.xml">RSS Feed</a> · <a href="../llms.txt">llms.txt</a> · <a href="../AGENTS.md">AGENTS.md</a>
+  </footer>
+</body>
+</html>

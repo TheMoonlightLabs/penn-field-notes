@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Penn's Field Notes</title>
+    <link>https://themoonlightlabs.github.io/penn-field-notes/</link>
+    <description>Long-form tech essays and strategy playbooks for founders and engineers.</description>
+    <language>en-us</language>
+    <atom:link href="https://themoonlightlabs.github.io/penn-field-notes/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>The Dual Chokepoint: Silicon Scarcity, Frontier Lock-In, and Where Founders Still Win</title>
+      <link>https://themoonlightlabs.github.io/penn-field-notes/essays/dual-chokepoint.html</link>
+      <guid>https://themoonlightlabs.github.io/penn-field-notes/essays/dual-chokepoint.html</guid>
+      <pubDate>Sun, 27 Dec 2026 22:00:00 GMT</pubDate>
+      <description>Nvidia's AI chips now consume 6-9% of global EUV lithography capacity while frontier labs tighten policy restrictions. Here is where independent founders and systems engineers still hold asymmetric leverage.</description>
+    </item>
+  </channel>
+</rss>

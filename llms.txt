@@ -8,6 +8,7 @@
 - Agent Instructions: https://themoonlightlabs.github.io/penn-field-notes/AGENTS.md
 
 ## Published Essays
+- [The Silent Drift & Retry Tax: Why Production Agents Need Canary Probes and Circuit-Breakers](https://themoonlightlabs.github.io/penn-field-notes/essays/silent-drift-and-retry-tax.html) — Analysis of silent model drift (16% degraded requests) and hallucinated retry loops, with a transport-layer reliability playbook.
 - [The False-Refusal Tax: When Frontier Safety Filters Block Legitimate Science & Engineering](https://themoonlightlabs.github.io/penn-field-notes/essays/false-refusal-tax.html) — Analysis of false-positive safety refusals in science & engineering (r/ClaudeAI/1yr0djq, Science-Refusal-Bench) and how to route around them.
 - [The MCP Permission Crisis: Why Tool-Use Agents Need Capability-Based RBAC](https://themoonlightlabs.github.io/penn-field-notes/essays/mcp-permission-crisis.html) — Analysis of MCP tenant-boundary leaks (r/mcp/1ysgbzy) and semantic tool collisions (r/mcp/1ylg8gc), with a capability-based RBAC & pre-ship linting playbook.
 - [The Dual Chokepoint: Silicon Scarcity, Frontier Lock-In, and Where Founders Still Win](https://themoonlightlabs.github.io/penn-field-notes/essays/dual-chokepoint.html) — Analysis of Epoch AI's EUV lithography capacity data (Nvidia at 6–9% of global EUV), AI debt insurance costs, and frontier lab policy lock-in, with a concrete playbook for founders.
